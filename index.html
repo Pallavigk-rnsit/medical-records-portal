@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureHealth Portal - Your Medical Records</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="18" fill="#6366f1"/>
+                    <path d="M20 10 L20 30 M10 20 L30 20" stroke="white" stroke-width="3"/>
+                </svg>
+                <h1>SecureHealth Portal</h1>
+            </div>
+            <div class="user-info">
+                <span class="user-name">John Doe</span>
+                <div class="user-avatar">JD</div>
+            </div>
+        </header>
+
+        <!-- Security Status Banner -->
+        <div class="security-banner">
+            <div class="security-icon">🔒</div>
+            <div class="security-text">
+                <strong>Your medical data is protected with military-grade encryption</strong>
+                <p>We use end-to-end encryption and zero-knowledge architecture. Your records remain private - even we cannot access them without your permission.</p>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <h2>Your Health Dashboard</h2>
+            
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <h3 id="recordCount">12</h3>
+                        <p>Medical Records</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏥</div>
+                    <div class="stat-content">
+                        <h3 id="hospitalCount">3</h3>
+                        <p>Healthcare Providers</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 id="consentCount">2</h3>
+                        <p>Active Permissions</p>
+                    </div>
+                </div>
+                <div class="stat-card emergency-card" onclick="openEmergencyModal()">
+                    <div class="stat-icon">🚨</div>
+                    <div class="stat-content">
+                        <h3>Emergency</h3>
+                        <p>Instant Access</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Message -->
+            <div class="welcome-section">
+                <h3>Welcome back, John!</h3>
+                <p>Manage your medical records, control who can access your health data, and review consent agreements - all in one secure place.</p>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('timeline')">📅 Medical History</button>
+                <button class="tab-button" onclick="showTab('access')">🔐 Access Control</button>
+                <button class="tab-button" onclick="showTab('consent')">✍️ Consents</button>
+            </div>
+
+            <!-- Tab Content: Medical Timeline -->
+            <div id="timeline-tab" class="tab-content active">
+                <h3>📅 Your Medical History</h3>
+                <p class="tab-description">View all your medical records from different healthcare providers in chronological order</p>
+                
+                <div class="timeline" id="medicalTimeline">
+                    <!-- Timeline items will be inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Tab Content: Access Control -->
+            <div id="access-tab" class="tab-content">
+                <h3>🔐 Data Access Permissions</h3>
+                <p class="tab-description">Manage which doctors and hospitals have permission to view your medical information</p>
+                
+                <div class="access-list" id="accessList">
+                    <!-- Access control items will be inserted here by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Tab Content: Consent Management -->
+            <div id="consent-tab" class="tab-content">
+                <h3>✍️ Consent Agreements</h3>
+                <p class="tab-description">Review and manage your active consent agreements for medical data sharing</p>
+                
+                <div class="consent-list" id="consentList">
+                    <!-- Consent items will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 SecureHealth Portal. Built with care for patient privacy.</p>
+            <p class="footer-note">Note: This is a demonstration project for educational purposes.</p>
+        </footer>
+    </div>
+
+    <!-- Emergency Access Modal -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🚨 Emergency Access Protocol</h2>
+                <span class="close-modal" onclick="closeEmergencyModal()">&times;</span>
+            </div>
+            
+            <div class="emergency-warning">
+                <p><strong>Warning:</strong> You are about to grant temporary emergency access to your complete medical records.</p>
+            </div>
+
+            <div class="emergency-steps">
+                <div class="step-item" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Verify Your Identity</h4>
+                        <p>Please confirm your identity using biometric authentication</p>
+                        <div class="biometric-scanner" id="biometricScanner">
+                            <div class="fingerprint-icon">👆</div>
+                            <p>Place your finger on the scanner</p>
+                            <div class="scan-animation" id="scanAnimation"></div>
+                        </div>
+                        <button class="btn btn-verify" onclick="startBiometricScan()">Start Verification</button>
+                    </div>
+                </div>
+
+                <div class="step-item hidden" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Set Access Duration</h4>
+                        <p>Choose how long emergency access should remain active</p>
+                        <div class="duration-options">
+                            <label class="duration-option">
+                                <input type="radio" name="duration" value="1" checked>
+                                <span>1 Hour</span>
+                            </label>
+                            <label class="duration-option">
+                                <input type="radio" name="duration" value="6">
+                                <span>6 Hours</span>
+                            </label>
+                            <label class="duration-option">
+                                <input type="radio" name="duration" value="24">
+                                <span>24 Hours</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-item hidden" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Confirmation</h4>
+                        <p>Review and confirm emergency access details</p>
+                        <div class="confirmation-details">
+                            <p><strong>Access Type:</strong> Full Medical Records</p>
+                            <p><strong>Duration:</strong> <span id="selectedDuration">1 Hour</span></p>
+                            <p><strong>Granted To:</strong> Emergency Medical Personnel</p>
+                            <p><strong>Expires At:</strong> <span id="expiryTime"></span></p>
+                        </div>
+                        <button class="btn btn-confirm-emergency" onclick="confirmEmergencyAccess()">Confirm & Grant Access</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emergency-code hidden" id="emergencyCode">
+                <div class="success-icon">✅</div>
+                <h3>Emergency Access Granted Successfully!</h3>
+                <p>Share this code with emergency medical personnel:</p>
+                <div class="access-code" id="accessCode">EMG-2025-XXXX</div>
+                <p class="code-note">This code will expire in <span id="codeExpiry">1 hour</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
